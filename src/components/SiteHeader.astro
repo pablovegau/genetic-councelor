@@ -81,6 +81,47 @@ const nav = [
 </header>
 
 <style>
+  /* Siempre visible. El cristal esmerilado aparece al hacer scroll. */
+  header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-bg-overlay);
+    backdrop-filter: blur(var(--blur-md)) saturate(1.4);
+    box-shadow: 0 var(--border-width-1) 0 var(--color-border-default);
+    pointer-events: none;
+  }
+
+  /* Con scroll-driven animations (CSS puro, sin JS) el cristal se funde
+     durante los primeros píxeles de scroll. Sin soporte, queda siempre visible. */
+  @supports (animation-timeline: scroll()) {
+    header::before {
+      opacity: 0;
+      animation: header-glass linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 3rem;
+    }
+
+    @keyframes header-glass {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      header::before {
+        animation-range: 0 0.1px;
+      }
+    }
+  }
+
   .bar {
     display: flex;
     align-items: center;
