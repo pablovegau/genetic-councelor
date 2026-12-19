@@ -36,6 +36,10 @@ export const es: Copy = {
       label: "Mujer no afecta",
       text: "Círculo vacío: una mujer no afecta.",
     },
+    manDeceased: {
+      label: "Hombre fallecido",
+      text: "Cuadrado tachado con una línea diagonal: un hombre fallecido.",
+    },
     manCarrier: {
       label: "Hombre portador",
       text: "Cuadrado con un punto en el centro: un hombre portador, sin síntomas de la condición.",
@@ -179,7 +183,9 @@ export const es: Copy = {
     title: "Contacto",
     lead: "Escríbenos para resolver una duda antes de reservar o si necesitas cambiar una cita.",
     emailLabel: "Correo electrónico",
-    response: "Te respondemos en {days} días hábiles.",
+    instructions:
+      "Manda un correo electrónico con tu nombre completo y el motivo de consulta.",
+    response: "Te respondemos en un máximo de 3 días hábiles.",
     health:
       "Por correo, mejor no nos envíes informes ni datos de salud: los revisaremos juntos en la visita.",
     bookText: "¿Prefieres reservar directamente?",
@@ -206,7 +212,7 @@ export const es: Copy = {
     careerTitle: "Trayectoria",
     career: [
       {
-        title: "Práctica asistencial",
+        title: "Trayectoria científica",
         items: [
           {
             when: "Desde 2025",
@@ -219,6 +225,10 @@ export const es: Copy = {
             place: "Hospital Vall d'Hebron",
             detail:
               "Forma parte del equipo de la Unidad de Telómeros del Adulto, la primera de España, que arrancó en diciembre de 2024.",
+          },
+          {
+            when: "Desde 2015",
+            role: "Investigadora traslacional en cáncer hereditario",
           },
         ],
       },
@@ -239,6 +249,11 @@ export const es: Copy = {
             when: "Actualmente",
             role: "Vocal de la Junta Directiva",
             place: "SEAGen, Sociedad Española de Asesoramiento Genético",
+          },
+          {
+            when: "Actualmente",
+            role: "Miembro del panel de expertos",
+            place: "ClinGen Myeloid Malignancy Variant Curation Expert Panel",
           },
         ],
       },
@@ -262,7 +277,7 @@ export const es: Copy = {
       other: { title: "Otras apariciones" },
     },
     pressKinds: { interview: "Entrevista", hospital: "Nota del hospital" },
-    publicationsTitle: "Publicaciones",
+    publicationsTitle: "Publicaciones científicas",
     publicationsLead: "Artículos en revistas científicas, tomados de PubMed.",
     total: "{count} publicaciones en PubMed.",
     more: "Ver las {count} restantes",

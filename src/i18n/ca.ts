@@ -36,6 +36,10 @@ export const ca: Copy = {
       label: "Dona no afectada",
       text: "Cercle buit: una dona no afectada.",
     },
+    manDeceased: {
+      label: "Home traspassat",
+      text: "Quadrat travessat per una línia diagonal: un home traspassat.",
+    },
     manCarrier: {
       label: "Home portador",
       text: "Quadrat amb un punt al centre: un home portador, sense símptomes de la condició.",
@@ -179,7 +183,9 @@ export const ca: Copy = {
     title: "Contacte",
     lead: "Escriu-nos per resoldre un dubte abans de reservar o si necessites canviar una cita.",
     emailLabel: "Correu electrònic",
-    response: "Et responem en {days} dies hàbils.",
+    instructions:
+      "Envia un correu electrònic amb el teu nom complet i el motiu de la consulta.",
+    response: "Et responem en un màxim de 3 dies hàbils.",
     health:
       "Per correu, millor no ens enviïs informes ni dades de salut: els revisarem junts a la visita.",
     bookText: "Prefereixes reservar directament?",
@@ -206,7 +212,7 @@ export const ca: Copy = {
     careerTitle: "Trajectòria",
     career: [
       {
-        title: "Pràctica assistencial",
+        title: "Trajectòria científica",
         items: [
           {
             when: "Des del 2025",
@@ -219,6 +225,10 @@ export const ca: Copy = {
             place: "Hospital Vall d'Hebron",
             detail:
               "Forma part de l'equip de la Unitat de Telòmers de l'Adult, la primera de l'Estat, que va arrencar al desembre del 2024.",
+          },
+          {
+            when: "Des del 2015",
+            role: "Investigadora translacional en càncer hereditari",
           },
         ],
       },
@@ -239,6 +249,11 @@ export const ca: Copy = {
             when: "Actualment",
             role: "Vocal de la Junta Directiva",
             place: "SEAGen, Societat Espanyola d'Assessorament Genètic",
+          },
+          {
+            when: "Actualment",
+            role: "Membre del panell d'experts",
+            place: "ClinGen Myeloid Malignancy Variant Curation Expert Panel",
           },
         ],
       },
@@ -262,7 +277,7 @@ export const ca: Copy = {
       other: { title: "Altres aparicions" },
     },
     pressKinds: { interview: "Entrevista", hospital: "Nota de l'hospital" },
-    publicationsTitle: "Publicacions",
+    publicationsTitle: "Publicacions científiques",
     publicationsLead: "Articles en revistes científiques, extrets de PubMed.",
     total: "{count} publicacions a PubMed.",
     more: "Veure les {count} restants",

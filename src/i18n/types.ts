@@ -8,14 +8,14 @@ export interface TreeNodeCopy {
 }
 
 export interface CareerGroup {
-  /** Área: «Práctica asistencial», «Docencia». */
+  /** Área: «Trayectoria científica», «Docencia». */
   title: string;
   /** Lo más reciente primero. */
   items: {
     /** «Desde 2025». */
     when: string;
     role: string;
-    place: string;
+    place?: string;
     detail?: string;
   }[];
 }
@@ -47,6 +47,7 @@ export interface Copy {
     caption: string;
     man: TreeNodeCopy;
     woman: TreeNodeCopy;
+    manDeceased: TreeNodeCopy;
     manCarrier: TreeNodeCopy;
     womanCarrier: TreeNodeCopy;
     manAffected: TreeNodeCopy;
@@ -109,7 +110,9 @@ export interface Copy {
     title: string;
     lead: string;
     emailLabel: string;
-    /** Con `{days}`: los días hábiles de respuesta. */
+    /** Qué datos incluir en el correo. */
+    instructions: string;
+    /** Plazo de respuesta. */
     response: string;
     health: string;
     bookText: string;

@@ -17,6 +17,7 @@ export type TreeCondition = "a" | "b";
 export type TreeSymbol =
   | "man"
   | "woman"
+  | "manDeceased"
   | "manCarrier"
   | "womanCarrier"
   | "manAffected"
@@ -35,13 +36,22 @@ export interface TreeNode {
   symbol: Exclude<TreeSymbol, "proband">;
   /** Relleno entero: la persona tiene esa condición. */
   fill?: TreeCondition;
+  /** Línea diagonal que cruza el símbolo: la persona ha fallecido. */
+  deceased?: boolean;
   /** Punto en el centro: portador o portadora sin síntomas de la condición a. */
   carrier?: boolean;
 }
 
 export const treeNodes: TreeNode[] = [
   // I
-  { generation: "I", shape: "square", cx: 160, cy: 40, symbol: "man" },
+  {
+    generation: "I",
+    shape: "square",
+    cx: 160,
+    cy: 40,
+    symbol: "manDeceased",
+    deceased: true,
+  },
   {
     generation: "I",
     shape: "circle",
@@ -98,6 +108,12 @@ export const treeNodes: TreeNode[] = [
 
 /** Flecha del probando (II.2): el cuerpo y la punta, apuntando al símbolo desde arriba a la izquierda. */
 export const probandArrow = "M107 105L130 128M130 128H118M130 128V116";
+
+/** Diagonal de «fallecido» (de abajo a la izquierda a arriba a la derecha, como en el pedigrí): sobresale un poco del símbolo. */
+export function deceasedSlash(cx: number, cy: number, half: number) {
+  const reach = half + 6;
+  return `M${cx - reach} ${cy + reach}L${cx + reach} ${cy - reach}`;
+}
 
 /** Lado de los cuadrados y radio de los círculos. */
 export const squareSize = 36;

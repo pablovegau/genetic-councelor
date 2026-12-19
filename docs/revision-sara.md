@@ -2,11 +2,11 @@
 
 Lista viva: se añade lo que Sara debe confirmar, rellenar o aprobar antes de publicar. Al resolver algo, se marca y se anota la fecha. Lo que decide el equipo (no Sara) está en `docs/TODO.md`.
 
-Última actualización: 2026-11-10 (Sobre mí).
+Última actualización: 2026-12-19 (cambios de las issues #32–#37).
 
 ## Para rellenar o confirmar (bloquean la publicación)
 
-- [ ] **Plazo de respuesta al correo.** `/contacto/` dice «Te respondemos en [COMPLETAR] días hábiles». Se fija en `responseDays` (`src/config/contact.ts`). Propuesta: 2 días hábiles.
+- [x] **Plazo de respuesta al correo** (resuelto 2026-12-19, issue #37): «Te respondemos en un máximo de 3 días hábiles.» y «Manda un correo electrónico con tu nombre completo y el motivo de consulta.» (va como línea aparte, tras el correo).
 - [ ] **Prensa (propuesta en «Sobre mí»).** 13 enlaces agrupados: 11 sobre la Unidad de Telómeros del Adulto de Vall d'Hebron (la entrevista de RTVE primero y luego por fecha) y 2 en «Otras apariciones» (Gaceta Médica 2024 y El País 2023). Datos en `src/data/press.json`.
   - [ ] **Titulares por confirmar.** No pude leer RTVE, El Periódico, La Vanguardia (2), La Razón, El Confidencial ni El País, así que sus titulares salen de la URL y llevan `titleFromUrl` en el JSON. El de El Confidencial es solo una descripción. Hay que pegar el titular exacto de cada uno.
   - [ ] **Fecha de la entrevista de RTVE** («Digue-li ciència»): no la conozco y no se muestra. Confirmar también que es una entrevista a Sara.
@@ -34,6 +34,13 @@ Lista viva: se añade lo que Sara debe confirmar, rellenar o aprobar antes de pu
   - «Forma parte del equipo de la Unidad de Telómeros del Adulto, la primera de España, que arrancó en diciembre de 2024» (nota de Vall d'Hebron).
   - Idiomas de atención: español, catalán e inglés (del brief).
   - Que confirme las fechas («desde 2021», «desde 2025») y si quiere añadir más: puestos anteriores (por ejemplo, el grupo de Genética del Cáncer Hereditario del VHIO, que algunas fuentes sitúan entre 2016 y 2023: **no está en la web hasta que lo confirme**), líneas de investigación, sociedades.
+
+- [ ] **Cambios pedidos en las issues #32–#36 (2026-12-19), con lo que asumí:**
+  - **Árbol de la home (#32):** el abuelo (generación 1) va tachado con una diagonal ascendente `/` (la convención del pedigrí) y su texto dice «Hombre fallecido». Confirmar la orientación.
+  - **Trayectoria (#34):** el grupo «Práctica asistencial» pasa a «Trayectoria científica» (ca «Trajectòria científica», en «Scientific career»). Confirmar el nombre.
+  - **Investigadora traslacional (#33):** «Desde 2015, Investigadora traslacional en cáncer hereditario», sin centro y en el grupo «Trayectoria científica», el último por ser el más antiguo. Confirmar si lleva institución.
+  - **ClinGen (#35):** «Miembro del panel de expertos» en «ClinGen Myeloid Malignancy Variant Curation Expert Panel», con «Actualmente» (no sé desde cuándo). Escribí «ClinGen», que es la grafía oficial; la issue decía «Clingen». Confirmar periodo y grafía.
+  - **Publicaciones (#36):** el título de la sección pasa a «Publicaciones científicas» (ca «Publicacions científiques», en «Scientific publications»). El menú no tiene enlace a esa sección, así que no cambia nada más.
 
 ## Legal (con su gestor o abogado)
 
