@@ -2,6 +2,7 @@
 import {
   carrierDotRadius,
   circleRadius,
+  deceasedSlash,
   probandArrow,
   squareSize,
   treeLines,
@@ -57,6 +58,9 @@ const half = squareSize / 2;
           />
         ) : (
           <circle class="shape" cx={node.cx} cy={node.cy} r={circleRadius} />
+        )}
+        {node.deceased && (
+          <path class="slash" d={deceasedSlash(node.cx, node.cy, half)} />
         )}
         {node.carrier && (
           <circle class="dot" cx={node.cx} cy={node.cy} r={carrierDotRadius} />

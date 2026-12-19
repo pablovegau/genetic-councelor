@@ -36,6 +36,10 @@ export const en: Copy = {
       label: "Unaffected woman",
       text: "Empty circle: an unaffected woman.",
     },
+    manDeceased: {
+      label: "Deceased man",
+      text: "Square crossed by a diagonal line: a deceased man.",
+    },
     manCarrier: {
       label: "Male carrier",
       text: "Square with a dot in the centre: a male carrier, with no symptoms of the condition.",
@@ -178,7 +182,9 @@ export const en: Copy = {
     title: "Contact",
     lead: "Write to us to ask a question before booking or if you need to change an appointment.",
     emailLabel: "Email",
-    response: "We reply within {days} working days.",
+    instructions:
+      "Send an email with your full name and the reason for your enquiry.",
+    response: "We reply within a maximum of 3 working days.",
     health:
       "By email, please don't send reports or health data: we will go over them together at the visit.",
     bookText: "Prefer to book straight away?",
@@ -205,7 +211,7 @@ export const en: Copy = {
     careerTitle: "Career",
     career: [
       {
-        title: "Clinical practice",
+        title: "Scientific career",
         items: [
           {
             when: "Since 2025",
@@ -218,6 +224,10 @@ export const en: Copy = {
             place: "Hospital Vall d'Hebron",
             detail:
               "Part of the team at the Adult Telomere Unit, the first in Spain, which started in December 2024.",
+          },
+          {
+            when: "Since 2015",
+            role: "Translational researcher in hereditary cancer",
           },
         ],
       },
@@ -238,6 +248,11 @@ export const en: Copy = {
             when: "Currently",
             role: "Board member",
             place: "SEAGen, the Spanish Society of Genetic Counselling",
+          },
+          {
+            when: "Currently",
+            role: "Panel member",
+            place: "ClinGen Myeloid Malignancy Variant Curation Expert Panel",
           },
         ],
       },
@@ -261,7 +276,7 @@ export const en: Copy = {
       other: { title: "Other appearances" },
     },
     pressKinds: { interview: "Interview", hospital: "Hospital press release" },
-    publicationsTitle: "Publications",
+    publicationsTitle: "Scientific publications",
     publicationsLead: "Articles in scientific journals, taken from PubMed.",
     total: "{count} publications on PubMed.",
     more: "See the remaining {count}",

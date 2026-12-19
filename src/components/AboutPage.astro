@@ -119,7 +119,7 @@ const count = (template: string, n: number) =>
                   <Text as="strong" className={styles.role}>
                     {role}
                   </Text>
-                  <Text>{place}</Text>
+                  {place && <Text>{place}</Text>}
                   {detail && (
                     <Text size="2" color="muted">
                       {detail}

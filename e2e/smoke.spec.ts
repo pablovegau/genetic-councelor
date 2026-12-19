@@ -369,21 +369,21 @@ for (const { path, group, other, interview } of [
 for (const { path, groups, first, degree, fact } of [
   {
     path: "/sobre-mi/",
-    groups: ["Práctica asistencial", "Docencia", "Sociedades científicas"],
+    groups: ["Trayectoria científica", "Docencia", "Sociedades científicas"],
     first: ["Desde 2025", "Corachan-IDOC"],
     degree: "Máster en Genética Asistencial (UAB)",
     fact: "Atiende en español, catalán e inglés.",
   },
   {
     path: "/ca/sobre-mi/",
-    groups: ["Pràctica assistencial", "Docència", "Societats científiques"],
+    groups: ["Trajectòria científica", "Docència", "Societats científiques"],
     first: ["Des del 2025", "Corachan-IDOC"],
     degree: "Màster en Genètica Assistencial (UAB)",
     fact: "Atén en castellà, català i anglès.",
   },
   {
     path: "/en/sobre-mi/",
-    groups: ["Clinical practice", "Teaching", "Scientific societies"],
+    groups: ["Scientific career", "Teaching", "Scientific societies"],
     first: ["Since 2025", "Corachan-IDOC"],
     degree: "Master's in Clinical Genetics (UAB)",
     fact: "Sees patients in Spanish, Catalan and English.",
@@ -396,13 +396,18 @@ for (const { path, groups, first, degree, fact } of [
     // Las áreas de la trayectoria son las <section> anidadas en la banda violeta.
     const areas = page.locator("main section section");
     await expect(areas.getByRole("heading", { level: 3 })).toHaveText(groups);
-    // Práctica asistencial: Corachan (2025) antes que Vall d'Hebron (2021).
+    // Trayectoria científica: Corachan (2025), Vall d'Hebron (2021) y la investigación (2015).
     const clinical = areas.first().getByRole("listitem");
-    await expect(clinical).toHaveCount(2);
+    await expect(clinical).toHaveCount(3);
     await expect(clinical.nth(0)).toContainText(first[0]!);
     await expect(clinical.nth(0)).toContainText(first[1]!);
     await expect(clinical.nth(1)).toContainText("Vall d'Hebron");
     await expect(clinical.nth(1)).toContainText("2024");
+    await expect(clinical.nth(2)).toContainText("2015");
+    // Sociedades científicas: SEAGen y el panel de expertos de ClinGen.
+    const societies = areas.last().getByRole("listitem");
+    await expect(societies).toHaveCount(2);
+    await expect(societies.nth(1)).toContainText("ClinGen");
     await expect(page.getByText(degree)).toBeVisible();
     await expect(page.getByText(fact)).toBeVisible();
     // Sin especialidades: puede atender cualquier tipo de asesoramiento genético.
@@ -448,4 +453,49 @@ test("con mucho contenido el pie sigue al final de la página, sin hueco debajo"
         window.scrollY)
   );
   expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+});
+
+for (const { path, instructions, response } of [
+  {
+    path: "/contacto/",
+    instructions:
+      "Manda un correo electrónico con tu nombre completo y el motivo de consulta.",
+    response: "Te respondemos en un máximo de 3 días hábiles.",
+  },
+  {
+    path: "/ca/contacto/",
+    instructions:
+      "Envia un correu electrònic amb el teu nom complet i el motiu de la consulta.",
+    response: "Et responem en un màxim de 3 dies hàbils.",
+  },
+  {
+    path: "/en/contacto/",
+    instructions:
+      "Send an email with your full name and the reason for your enquiry.",
+    response: "We reply within a maximum of 3 working days.",
+  },
+]) {
+  test(`${path}: dice qué incluir en el correo y el plazo de respuesta, sin marcadores pendientes`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const main = page.locator("main");
+    await expect(main.getByText(instructions)).toBeVisible();
+    await expect(main.getByText(response)).toBeVisible();
+    await expect(main).not.toContainText("COMPLETAR");
+  });
+}
+
+test("el abuelo del árbol es un hombre fallecido, tachado con una diagonal", async ({
+  page,
+}) => {
+  await page.goto("/en/");
+  const grandfather = page.getByRole("button", {
+    name: "Deceased man, generation I",
+  });
+  await expect(grandfather.locator(".slash")).toHaveCount(1);
+  await grandfather.focus();
+  await expect(page.locator(".tree-caption")).toHaveText(
+    "Generation I. Square crossed by a diagonal line: a deceased man."
+  );
 });
